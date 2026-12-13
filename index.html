@@ -6,283 +6,149 @@
     <title>Caedmon Julian — Portfolio</title>
     <meta
       name="description"
-      content="Personal portfolio showcasing projects, skills and contact information."
+      content="Personal portfolio of Caedmon Julian: projects, skills, certificates and contact information."
     />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="script.js" type="module"></script>
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <div class="wrap">
-      <header class="fade-up">
-        <div class="brand">
-          <div class="logo">CJ</div>
-          <div>
-            <div style="font-weight: 800">Caedmon Julian</div>
-            <div style="font-size: 13px; color: var(--muted)">
-              Computer Science Student • Software Developer
-            </div>
-          </div>
-        </div>
+    <!-- ───────────── Simulated agent build log ───────────── -->
+    <aside id="agent" class="agent" aria-label="Simulated build log" aria-live="off">
+      <div class="agent-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="agent-title">agent — building caedmonjulian.com</span>
+        <span id="agent-status" class="agent-status"><span class="spinner"></span>working</span>
+        <button id="skip" class="agent-btn" type="button">Skip ⏭</button>
+        <button id="minimize" class="agent-btn" type="button" aria-label="Collapse build log">▾</button>
+      </div>
+      <div id="log" class="log"></div>
+    </aside>
 
+    <button id="replay" class="replay" type="button" hidden>
+      <span class="ok">●</span> build complete · <u>replay</u>
+    </button>
+
+    <!-- ───────────── The portfolio itself ───────────── -->
+    <div class="wrap">
+      <header class="site-header" data-build="header">
+        <a class="brand" href="#top" id="top">
+          <span class="logo">CJ</span>
+          <span>
+            <span class="brand-name">Caedmon Julian</span>
+            <span class="brand-sub">Computer Science Student · Software Developer</span>
+          </span>
+        </a>
         <nav>
-          <a
-            href="javascript:void(0)"
-            onclick="
-              document
-                .getElementById('projects')
-                .scrollIntoView({ behavior: 'smooth' })
-            "
-            >Projects</a
-          >
-          <a
-            href="javascript:void(0)"
-            onclick="
-              document
-                .getElementById('about')
-                .scrollIntoView({ behavior: 'smooth' })
-            "
-            >About</a
-          >
-          <a
-            href="javascript:void(0)"
-            onclick="
-              document
-                .getElementById('skills')
-                .scrollIntoView({ behavior: 'smooth' })
-            "
-            >Skills</a
-          >
-          <a
-            href="javascript:void(0)"
-            onclick="
-              document
-                .getElementById('contact')
-                .scrollIntoView({ behavior: 'smooth' })
-            "
-            class="button cta"
-            >Contact</a
-          >
+          <a href="#projects">projects</a>
+          <a href="#about">about</a>
+          <a href="#skills">skills</a>
+          <a href="#certificates">certs</a>
+          <a href="#contact" class="nav-cta">contact</a>
         </nav>
       </header>
 
       <main>
-        <section class="hero">
-          <div class="hero-left fade-up">
+        <section class="hero" data-build="hero">
+          <div class="hero-left">
+            <p class="prompt"><span class="ps">caedmon@portfolio</span>:<span class="path">~</span>$ whoami</p>
             <h1>
-              Hello, I’m
-              <span
-                style="
-                  background: linear-gradient(90deg, var(--accent), #3a7bd5);
-                  background-clip: text;
-                  -webkit-background-clip: text;
-                  -webkit-text-fill-color: transparent;
-                "
-                >Caedmon Julian</span
-              >
+              Hello, I’m <span class="grad">Caedmon Julian</span><span class="caret"></span>
             </h1>
-            <p>
+            <p class="lede">
               Driven by curiosity and a love for coding, I’m a student and
               developer constantly learning, building, and experimenting to
               bring ideas to life through software.
             </p>
             <div class="actions">
-              <a
-                class="button primary"
-                href="javascript:void(0)"
-                onclick="
-                  document
-                    .getElementById('projects')
-                    .scrollIntoView({ behavior: 'smooth' })
-                "
-                >View Work</a
-              >
-              <a
-                class="button ghost"
-                href="javascript:void(0)"
-                onclick="
-                  document
-                    .getElementById('contact')
-                    .scrollIntoView({ behavior: 'smooth' })
-                "
-                >Get in Touch</a
-              >
+              <a class="button primary" href="#projects">./view-work</a>
+              <a class="button ghost" href="#contact">./get-in-touch</a>
             </div>
-
-            <div style="margin-top: 28px">
-              <strong style="display: block">What I do</strong>
-              <div
-                style="
-                  display: flex;
-                  gap: 12px;
-                  margin-top: 8px;
-                  flex-wrap: wrap;
-                "
-              >
-                <div class="chip">Full-Stack Development</div>
-                <div class="chip">Web Applications</div>
-                <div class="chip">Polishing and Debugging</div>
+            <div class="what">
+              <span class="label">// what I do</span>
+              <div class="chips">
+                <span class="chip">Full-Stack Development</span>
+                <span class="chip">Web Applications</span>
+                <span class="chip">Polishing and Debugging</span>
               </div>
             </div>
           </div>
 
-          <aside class="me-card fade-up">
+          <aside class="me-card">
+            <div class="file-tab">portrait.jpeg</div>
             <div class="avatar">
-              <img src="images/portrait.jpeg" alt="portrait" />
+              <img src="images/portrait.jpeg" alt="Portrait of Caedmon Julian" />
             </div>
-            <div class="meta">
-              <div>
-                <div style="font-weight: 700">Software Developer</div>
-                <div style="font-size: 13px; color: var(--muted)">
-                  Los Angeles, CA
-                </div>
-              </div>
-              <div style="text-align: right">
-                <div style="font-weight: 700">Open to work</div>
-                <div style="font-size: 13px; color: var(--muted)">
-                  Freelance · Contract · PT
-                </div>
-              </div>
-            </div>
-
+            <dl class="meta">
+              <div><dt>role</dt><dd>Software Developer</dd></div>
+              <div><dt>location</dt><dd>Los Angeles, CA</dd></div>
+              <div><dt>status</dt><dd><span class="ok">●</span> Open to work</dd></div>
+              <div><dt>type</dt><dd>Freelance · Contract · PT</dd></div>
+            </dl>
             <div class="chips">
-              <div class="chip">C#</div>
-              <div class="chip">Python</div>
-              <div class="chip">JavaScript</div>
-              <div class="chip">HTML/CSS</div>
+              <span class="chip">C#</span>
+              <span class="chip">Python</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">HTML/CSS</span>
             </div>
           </aside>
         </section>
 
-        <section id="projects" class="projects fade-up">
-          <h2 style="margin-top: 0">Featured Projects</h2>
-          <div class="projects-grid">
-            <article class="project">
-              <a href="https://ninjacad.github.io/SpriteFlight" target="_blank">
-                <div>
-                  <h3>Sprite Flight</h3>
-                  <p>Top down game aimed to dodge bouncy hexagons</p>
-                </div>
-                <div>
-                  <div class="tech">
-                    <span class="tag">Unity</span>
-                    <span class="tag">WebGL</span>
-                    <span class="tag">C#</span>
-                  </div>
-                </div>
-                <div class="project-link-hint">Open demo</div>
-              </a>
-            </article>
-
-            <article class="project">
-              <a href="https://ninjacad.github.io/SpaceDodge" target="_blank">
-                <div>
-                  <h3>Space Dodge</h3>
-                  <p>
-                    Simple 2d side view game aimed to dodge randomly generated
-                    ships.
-                  </p>
-                </div>
-                <div>
-                  <div class="tech">
-                    <span class="tag">Unity</span>
-                    <span class="tag">WebGL</span>
-                    <span class="tag">C#</span>
-                  </div>
-                </div>
-                <div class="project-link-hint">Open demo</div>
-              </a>
-            </article>
-
-            <article class="project">
-              <a href="https://ninjacad.github.io/Playback" target="_blank">
-                <div>
-                  <h3>Time Puzzle</h3>
-                  <p>
-                    Simple top down puzzle game using save states. (Work in
-                    Progress)
-                  </p>
-                </div>
-                <div>
-                  <div class="tech">
-                    <span class="tag">Unity</span>
-                    <span class="tag">WebGL</span>
-                    <span class="tag">C#</span>
-                  </div>
-                </div>
-                <div class="project-link-hint">Open demo</div>
-              </a>
-            </article>
-
-            <article class="project">
-              <a href="https://github.com/NinjaCad/Zork" target="_blank">
-                <div>
-                  <h3>Zork</h3>
-                  <p>Terminal based Zork game using Replit</p>
-                </div>
-                <div>
-                  <div class="tech">
-                    <span class="tag">Replit</span>
-                    <span class="tag">Java</span>
-                    <span class="tag">Github</span>
-                  </div>
-                </div>
-                <div class="project-link-hint">View code</div>
-              </a>
-            </article>
-
-            <article class="project">
-              <a href="https://github.com/NinjaCad/Gertrude" target="_blank">
-                <div>
-                  <h3>Gertrude</h3>
-                  <p>Terminal based blackjack team project</p>
-                </div>
-                <div>
-                  <div class="tech">
-                    <span class="tag">Python</span>
-                    <span class="tag">Git</span>
-                    <span class="tag">Docker</span>
-                    <span class="tag">Bitbucket</span>
-                    <span class="tag">Jira</span>
-                  </div>
-                </div>
-                <div class="project-link-hint">View code</div>
-              </a>
-            </article>
-
-            <article class="project">
-              <a href="https://github.com/NinjaCad/CS132S" target="_blank">
-                <div>
-                  <h3>Data Structures</h3>
-                  <p>Data structures & algorithms projects</p>
-                </div>
-                <div>
-                  <div class="tech">
-                    <span class="tag">Python</span>
-                    <span class="tag">Binary Search Tree</span>
-                    <span class="tag">BFS and DFS</span>
-                  </div>
-                </div>
-                <div class="project-link-hint">View code</div>
-              </a>
-            </article>
+        <section id="projects" data-build="projects">
+          <h2 class="sec-title"><span class="hash">#</span> featured_projects <span class="file">projects/</span></h2>
+          <div class="grid">
+            <a class="card project" href="https://ninjacad.github.io/SpriteFlight" target="_blank" rel="noopener">
+              <h3>Sprite Flight</h3>
+              <p>Top down game aimed to dodge bouncy hexagons.</p>
+              <div class="tags"><span>Unity</span><span>WebGL</span><span>C#</span></div>
+              <span class="hint">open demo →</span>
+            </a>
+            <a class="card project" href="https://ninjacad.github.io/SpaceDodge" target="_blank" rel="noopener">
+              <h3>Space Dodge</h3>
+              <p>Simple 2D side view game aimed to dodge randomly generated ships.</p>
+              <div class="tags"><span>Unity</span><span>WebGL</span><span>C#</span></div>
+              <span class="hint">open demo →</span>
+            </a>
+            <a class="card project" href="https://ninjacad.github.io/Playback" target="_blank" rel="noopener">
+              <h3>Time Puzzle</h3>
+              <p>Simple top down puzzle game using save states. <em>(Work in progress)</em></p>
+              <div class="tags"><span>Unity</span><span>WebGL</span><span>C#</span></div>
+              <span class="hint">open demo →</span>
+            </a>
+            <a class="card project" href="https://github.com/NinjaCad/Zork" target="_blank" rel="noopener">
+              <h3>Zork</h3>
+              <p>Terminal based Zork game using Replit.</p>
+              <div class="tags"><span>Replit</span><span>Java</span><span>GitHub</span></div>
+              <span class="hint">view code →</span>
+            </a>
+            <a class="card project" href="https://github.com/NinjaCad/Gertrude" target="_blank" rel="noopener">
+              <h3>Gertrude</h3>
+              <p>Terminal based blackjack team project.</p>
+              <div class="tags"><span>Python</span><span>Git</span><span>Docker</span><span>Bitbucket</span><span>Jira</span></div>
+              <span class="hint">view code →</span>
+            </a>
+            <a class="card project" href="https://github.com/NinjaCad/CS132S" target="_blank" rel="noopener">
+              <h3>Data Structures</h3>
+              <p>Data structures &amp; algorithms projects.</p>
+              <div class="tags"><span>Python</span><span>Binary Search Tree</span><span>BFS and DFS</span></div>
+              <span class="hint">view code →</span>
+            </a>
           </div>
-
-          <!--<div style="margin-top:14px;display:flex;justify-content:center">
-          <a href="#projects" class="button ghost">See all projects</a>
-        </div>-->
         </section>
 
-        <section id="about" class="about fade-up">
+        <section id="about" class="about" data-build="about">
           <div class="card">
-            <h2>About</h2>
-            <p style="color: var(--muted)">
+            <h2 class="sec-title"><span class="hash">#</span> about <span class="file">README.md</span></h2>
+            <p class="muted">
               I am a Computer Science student with an emphasis in Artificial
               Intelligence at The Master's University. I enjoy building creative
               projects, from designing and programming games to developing
@@ -290,379 +156,121 @@
               combining problem-solving with creativity to bring ideas to life
               through code.
             </p>
-
-            <h3 style="margin-top: 18px">Experience highlights</h3>
-            <div class="timeline">
-
-              <div class="tl-item">
-                <div class="dot"></div>
-                <div>
-                  <strong>The Master's University • Live Production Technician</strong>
-                  <p>
-                    August 2026 - Present <br>
-                    Lighting set up, lighting tear down, and board operating.
-                  </p>
-                </div>
-              </div>
-
-              <div class="tl-item">
-                <div class="dot"></div>
-                <div>
-                  <strong>Grace Community Church • Livestream Technician</strong>
-                  <p>
-                    August 2026 - Present <br>
-                    Livestream set up, live graphics, and operating different translations.
-                  </p>
-                </div>
-              </div>
-              
-              <div class="tl-item">
-                <div class="dot"></div>
-                <div>
-                  <strong>International Association for Creation • Web Developer Intern</strong>
-                  <p>
-                    May 2026 - Present <br>
-                    Work on front-end web projects to improve site performance, usability, and user engagement.
-                  </p>
-                </div>
-              </div>
-
-            </div>
+            <h3 class="sub">## experience</h3>
+            <ol class="timeline">
+              <li>
+                <strong>The Master's University · Live Production Technician</strong>
+                <span class="when">August 2026 – Present</span>
+                <p>Lighting set up, lighting tear down, and board operating.</p>
+              </li>
+              <li>
+                <strong>Grace Community Church · Livestream Technician</strong>
+                <span class="when">August 2026 – Present</span>
+                <p>Livestream set up, live graphics, and operating different translations.</p>
+              </li>
+              <li>
+                <strong>International Association for Creation · Web Developer Intern</strong>
+                <span class="when">May 2026 – Present</span>
+                <p>Work on front-end web projects to improve site performance, usability, and user engagement.</p>
+              </li>
+            </ol>
           </div>
 
-          <aside class="card">
-            <h3>Quick facts</h3>
-            <p style="color: var(--muted); margin-bottom: 10px">
-              Education: Currently pursuing B.S. Computer Science and a minor in Biblical Studies at The Master's
-              University
-            </p>
-            <p style="color: var(--muted); margin-bottom: 10px">
-              Interests: Front-end, Back-end, Web/Game Development
-            </p>
-
-            <h3 style="margin-top: 30px">Contact</h3>
-            <p style="color: var(--muted); margin-bottom: 6px">
-              Email:
-              <a href="mailto:contact@caedmonjulian.com" class="link"
-                >contact@caedmonjulian.com</a
-              >
-            </p>
-            <p style="color: var(--muted)">
-              LinkedIn:
-              <a
-                href="https://www.linkedin.com/in/caedmonjulian"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link"
-                >linkedin.com/in/caedmonjulian</a
-              >
-            </p>
-            <p style="color: var(--muted)">
-              Github:
-              <a
-                href="https://github.com/NinjaCad"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link"
-                >github.com/NinjaCad</a
-              >
-            </p>
+          <aside class="card facts">
+            <h3 class="sub">## quick_facts</h3>
+            <pre class="json"><span class="k">"education"</span>: <span class="s">"B.S. Computer Science, minor in Biblical Studies — The Master's University (in progress)"</span>,
+<span class="k">"interests"</span>: <span class="s">"Front-end, Back-end, Web/Game Development"</span></pre>
+            <h3 class="sub">## links</h3>
+            <ul class="links">
+              <li><span class="muted">email</span> <a href="mailto:contact@caedmonjulian.com">contact@caedmonjulian.com</a></li>
+              <li><span class="muted">linkedin</span> <a href="https://www.linkedin.com/in/caedmonjulian" target="_blank" rel="noopener noreferrer">linkedin.com/in/caedmonjulian</a></li>
+              <li><span class="muted">github</span> <a href="https://github.com/NinjaCad" target="_blank" rel="noopener noreferrer">github.com/NinjaCad</a></li>
+            </ul>
           </aside>
         </section>
 
-        <section id="skills" class="fade-up">
-          <h2>Skills</h2>
-          <div class="skills-grid" style="margin-top: 12px">
-            <div class="card">
-              <strong>Frontend</strong>
-              <p style="color: var(--muted); margin-top: 8px">
-                HTML · CSS · JavaScript
-              </p>
-              <div style="margin-top: 12px">
-                <div class="skill-bar"><i style="width: 76%"></i></div>
-              </div>
-            </div>
-
-            <div class="card">
-              <strong>Backend</strong>
-              <p style="color: var(--muted); margin-top: 8px">
-                C# · Python · Node.js
-              </p>
-              <div style="margin-top: 12px">
-                <div class="skill-bar"><i style="width: 80%"></i></div>
-              </div>
-            </div>
-
-            <div class="card">
-              <strong>Collaborative Platforms</strong>
-              <p style="color: var(--muted); margin-top: 8px">
-                Jira · Slack · Discord
-              </p>
-              <div style="margin-top: 12px">
-                <div class="skill-bar"><i style="width: 82%"></i></div>
-              </div>
-            </div>
-
-            <div class="card">
-              <strong>Version Control Tools</strong>
-              <p style="color: var(--muted); margin-top: 8px">
-                Git · Github · Bitbucket
-              </p>
-              <div style="margin-top: 12px">
-                <div class="skill-bar"><i style="width: 78%"></i></div>
-              </div>
-            </div>
-            <div class="card">
-              <strong>Deployment Environments</strong>
-              <p style="color: var(--muted); margin-top: 8px">
-                VS Code · Python IDLE · Xcode
-              </p>
-              <div style="margin-top: 12px">
-                <div class="skill-bar"><i style="width: 78%"></i></div>
-              </div>
-            </div>
-            <div class="card">
-              <strong>Others</strong>
-              <p style="color: var(--muted); margin-top: 8px">
-                Unity · Docker · WordPress
-              </p>
-              <div style="margin-top: 12px">
-                <div class="skill-bar"><i style="width: 74%"></i></div>
-              </div>
-            </div>
+        <section id="skills" data-build="skills">
+          <h2 class="sec-title"><span class="hash">#</span> skills <span class="file">skills.json</span></h2>
+          <div class="grid skills">
+            <div class="card skill"><strong>Frontend</strong><p>HTML · CSS · JavaScript</p><div class="bar"><i style="--w: 76%"></i></div></div>
+            <div class="card skill"><strong>Backend</strong><p>C# · Python · Node.js</p><div class="bar"><i style="--w: 80%"></i></div></div>
+            <div class="card skill"><strong>Collaborative Platforms</strong><p>Jira · Slack · Discord</p><div class="bar"><i style="--w: 82%"></i></div></div>
+            <div class="card skill"><strong>Version Control Tools</strong><p>Git · GitHub · Bitbucket</p><div class="bar"><i style="--w: 78%"></i></div></div>
+            <div class="card skill"><strong>Deployment Environments</strong><p>VS Code · Python IDLE · Xcode</p><div class="bar"><i style="--w: 78%"></i></div></div>
+            <div class="card skill"><strong>Others</strong><p>Unity · Docker · WordPress</p><div class="bar"><i style="--w: 74%"></i></div></div>
           </div>
         </section>
 
-        <section
-          id="certificates"
-          class="projects fade-up"
-          style="margin-top: 36px"
-        >
-          <h2>Certificates</h2>
-          <div class="projects-grid">
-            <a
-              href="https://coursera.org/share/b67ffaf4a16b6f2caa5ce4e46bb30cf0"
-              target="_blank"
-              class="project"
-            >
-              <div>
-                <h3>Introduction to Front-End Development</h3>
-                <!-- <p>Distinguish between front-end, back-end, and full-stack</p> -->
-                <p>Issued by: Meta</p>
-              </div>
-              <div>
-                <div class="tech">
-                  <span class="tag">HTML and CSS</span>
-                  <span class="tag">General Networking</span>
-                  <span class="tag">Web Development and Design</span>
-                </div>
-              </div>
-              <div class="project-link-hint">View certificate</div>
+        <section id="certificates" data-build="certificates">
+          <h2 class="sec-title"><span class="hash">#</span> certificates <span class="file">certs/</span></h2>
+          <div class="grid">
+            <a class="card project" href="https://coursera.org/share/b67ffaf4a16b6f2caa5ce4e46bb30cf0" target="_blank" rel="noopener">
+              <h3>Introduction to Front-End Development</h3><p>Issued by: Meta</p>
+              <div class="tags"><span>HTML and CSS</span><span>General Networking</span><span>Web Development and Design</span></div>
+              <span class="hint">view certificate →</span>
             </a>
-            <a
-              href="https://coursera.org/share/95d4e1bfc0c210e76ca7e595a74b1c6a"
-              target="_blank"
-              class="project"
-            >
-              <div>
-                <h3>Programming with JavaScript</h3>
-                <!-- <p>Creating simple JavaScript codes</p> -->
-                <p>Issued by: Meta</p>
-              </div>
-              <div>
-                <div class="tech">
-                  <span class="tag">Javascript</span>
-                  <span class="tag">Object Oriented Programming</span>
-                  <span class="tag">Web Development Tools</span>
-                </div>
-              </div>
-              <div class="project-link-hint">View certificate</div>
+            <a class="card project" href="https://coursera.org/share/95d4e1bfc0c210e76ca7e595a74b1c6a" target="_blank" rel="noopener">
+              <h3>Programming with JavaScript</h3><p>Issued by: Meta</p>
+              <div class="tags"><span>JavaScript</span><span>Object Oriented Programming</span><span>Web Development Tools</span></div>
+              <span class="hint">view certificate →</span>
             </a>
-            <a
-              href="https://coursera.org/share/983a88ea3025ea1836cb9e4eb702a0d0"
-              target="_blank"
-              class="project"
-            >
-              <div>
-                <h3>Version Control</h3>
-                <!-- <p>Implement Version Control systems</p> -->
-                <p>Issued by: Meta</p>
-              </div>
-              <div>
-                <div class="tech">
-                  <span class="tag">Web Development</span>
-                  <span class="tag">Collaborative Software</span>
-                  <span class="tag">Software Development Tools</span>
-                </div>
-              </div>
-              <div class="project-link-hint">View certificate</div>
+            <a class="card project" href="https://coursera.org/share/983a88ea3025ea1836cb9e4eb702a0d0" target="_blank" rel="noopener">
+              <h3>Version Control</h3><p>Issued by: Meta</p>
+              <div class="tags"><span>Web Development</span><span>Collaborative Software</span><span>Software Development Tools</span></div>
+              <span class="hint">view certificate →</span>
             </a>
-            <a
-              href="https://coursera.org/share/2e17b2b6d094d0bb64b5c89818d559e7"
-              target="_blank"
-              class="project"
-            >
-              <div>
-                <h3>HTML and CSS in Depth</h3>
-                <!-- <p>Create a simple form with a responsive layout using HTML5 and CSS</p> -->
-                <p>Issued by: Meta</p>
-              </div>
-              <div>
-                <div class="tech">
-                  <span class="tag">Javascript</span>
-                  <span class="tag">HTML</span>
-                  <span class="tag">CSS</span>
-                </div>
-              </div>
-              <div class="project-link-hint">View certificate</div>
+            <a class="card project" href="https://coursera.org/share/2e17b2b6d094d0bb64b5c89818d559e7" target="_blank" rel="noopener">
+              <h3>HTML and CSS in Depth</h3><p>Issued by: Meta</p>
+              <div class="tags"><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
+              <span class="hint">view certificate →</span>
             </a>
-            <a
-              href="https://coursera.org/share/aef3d6790eaa1fa3a4bf6dd31ada9600"
-              target="_blank"
-              class="project"
-            >
-              <div>
-                <h3>Introduction to AI</h3>
-                <!-- <p>Explain how AI functions at a basic level</p> -->
-                <p>Issued by: Google</p>
-              </div>
-              <div>
-                <div class="tech">
-                  <span class="tag">Machine Learning</span>
-                  <span class="tag">Artificial Intelligence</span>
-                  <span class="tag">Model Training</span>
-                </div>
-              </div>
-              <div class="project-link-hint">View certificate</div>
+            <a class="card project" href="https://coursera.org/share/aef3d6790eaa1fa3a4bf6dd31ada9600" target="_blank" rel="noopener">
+              <h3>Introduction to AI</h3><p>Issued by: Google</p>
+              <div class="tags"><span>Machine Learning</span><span>Artificial Intelligence</span><span>Model Training</span></div>
+              <span class="hint">view certificate →</span>
             </a>
-            <a
-              href="https://coursera.org/share/7770917c8e07972073305131b81eed3d"
-              target="_blank"
-              class="project"
-            >
-              <div>
-                <h3>AI Fundamentals</h3>
-                <!-- <p>Explain how AI functions at a basic level</p> -->
-                <p>Issued by: Google</p>
-              </div>
-              <div>
-                <div class="tech">
-                  <span class="tag">Model Evaluation</span>
-                  <span class="tag">Prompt Patterns</span>
-                  <span class="tag">AI Workflows</span>
-                </div>
-              </div>
-              <div class="project-link-hint">View certificate</div>
+            <a class="card project" href="https://coursera.org/share/7770917c8e07972073305131b81eed3d" target="_blank" rel="noopener">
+              <h3>AI Fundamentals</h3><p>Issued by: Google</p>
+              <div class="tags"><span>Model Evaluation</span><span>Prompt Patterns</span><span>AI Workflows</span></div>
+              <span class="hint">view certificate →</span>
             </a>
-            <a href="images/datascience.png" target="_blank" class="project">
-              <div>
-                <h3>Data Science with Python</h3>
-                <!-- <p>
-                  Data collection, cleaning, analysis, visualization, and
-                  statistical modeling using Python to write algorithms and tell
-                  meaningful data stories
-                </p> -->
-                <p>Issued by: CodeHS</p>
-              </div>
-              <div>
-                <div class="tech">
-                  <span class="tag">Python</span>
-                  <span class="tag">Data collection</span>
-                  <span class="tag">Libraries</span>
-                </div>
-              </div>
-              <div class="project-link-hint">View certificate</div>
+            <a class="card project" href="images/datascience.png" target="_blank" rel="noopener">
+              <h3>Data Science with Python</h3><p>Issued by: CodeHS</p>
+              <div class="tags"><span>Python</span><span>Data collection</span><span>Libraries</span></div>
+              <span class="hint">view certificate →</span>
             </a>
-            <a
-              href="images/advancedcybersecurity.png"
-              target="_blank"
-              class="project"
-            >
-              <div>
-                <h3>Advanced Cybersecurity</h3>
-                <!-- <p>Data protection, secure communications, and threat defense</p> -->
-                <p>Issued by: CodeHS</p>
-              </div>
-              <div>
-                <div class="tech">
-                  <span class="tag">SQL</span>
-                  <span class="tag">Networking Infrastructure</span>
-                  <span class="tag">Cryptography</span>
-                </div>
-              </div>
-              <div class="project-link-hint">View certificate</div>
+            <a class="card project" href="images/advancedcybersecurity.png" target="_blank" rel="noopener">
+              <h3>Advanced Cybersecurity</h3><p>Issued by: CodeHS</p>
+              <div class="tags"><span>SQL</span><span>Networking Infrastructure</span><span>Cryptography</span></div>
+              <span class="hint">view certificate →</span>
             </a>
           </div>
         </section>
 
-        <section id="contact" class="fade-up" style="margin-top: 24px">
+        <section id="contact" data-build="contact">
           <div class="card">
-            <h2>Contact</h2>
-            <p style="color: var(--muted)">
+            <h2 class="sec-title"><span class="hash">#</span> contact <span class="file">send_message.sh</span></h2>
+            <p class="muted">
               Interested in getting in touch? Send an email — I typically reply
               within 2 business days.
             </p>
-
-            <form
-              class="contact-form"
-              action="https://formspree.io/f/mvzndzzb"
-              method="POST"
-            >
-              <input name="name" id="name" placeholder="Name" required />
-              <input
-                name="email"
-                id="email"
-                type="email"
-                placeholder="Email"
-                required
-              />
-              <input name="subject" id="subject" placeholder="Subject" />
-              <textarea
-                name="message"
-                id="message"
-                placeholder="Message"
-                required
-              ></textarea>
-
-              <div
-                style="
-                  display: flex;
-                  gap: 8px;
-                  align-items: center;
-                  justify-content: space-between;
-                "
-              >
-                <button class="button primary" type="submit">
-                  Send message
-                </button>
-
-                <div style="color: var(--muted); font-size: 13px">
-                  Or email:
-                  <a href="mailto:contact@caedmonjulian.com" class="link">
-                    contact@caedmonjulian.com
-                  </a>
-                </div>
+            <form class="contact-form" action="https://formspree.io/f/mvzndzzb" method="POST">
+              <label><span>--name</span><input name="name" placeholder="Name" required /></label>
+              <label><span>--email</span><input name="email" type="email" placeholder="Email" required /></label>
+              <label class="full"><span>--subject</span><input name="subject" placeholder="Subject" /></label>
+              <label class="full"><span>--message</span><textarea name="message" placeholder="Message" required></textarea></label>
+              <div class="form-foot full">
+                <button class="button primary" type="submit">$ send message</button>
+                <span class="muted small">or email <a href="mailto:contact@caedmonjulian.com">contact@caedmonjulian.com</a></span>
               </div>
             </form>
           </div>
         </section>
       </main>
 
-      <footer>
-        <div class="footer fade-up">
-          <div>
-            © <span id="year"></span> Caedmon Julian. All rights reserved.
-          </div>
-          <div style="color: var(--muted)">
-            Built with
-            <a
-              href="https://www.github.com/NinjaCad/portfolio"
-              target="_blank"
-              class="link"
-              >Github Pages</a
-            >
-          </div>
-        </div>
+      <footer data-build="footer">
+        <span>© <span id="year">2026</span> Caedmon Julian. All rights reserved.</span>
+        <span class="muted">Built with <a href="https://github.com/NinjaCad" target="_blank" rel="noopener">GitHub Pages</a> · <span class="ok">exit 0</span></span>
       </footer>
     </div>
   </body>
