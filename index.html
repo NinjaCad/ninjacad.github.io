@@ -20,13 +20,14 @@
     </script>
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
+    <script src="bg.js" type="module"></script>
   </head>
   <body>
     <!-- ───────────── Simulated agent build log ───────────── -->
     <aside id="agent" class="agent" aria-label="Simulated build log" aria-live="off">
       <div class="agent-bar">
         <span class="dots"><i></i><i></i><i></i></span>
-        <span class="agent-title">agent — building caedmonjulian.com</span>
+        <span class="agent-title" id="agent-title">agent · session 0xCJ</span>
         <span id="agent-status" class="agent-status"><span class="spinner"></span>working</span>
         <button id="skip" class="agent-btn" type="button">Skip ⏭</button>
         <button id="minimize" class="agent-btn" type="button" aria-label="Collapse build log">▾</button>
@@ -34,9 +35,25 @@
       <div id="log" class="log"></div>
     </aside>
 
-    <button id="replay" class="replay" type="button" hidden>
-      <span class="ok">●</span> build complete · <u>replay</u>
+    <canvas id="bg" aria-hidden="true"></canvas>
+
+    <button id="replay" class="replay" type="button" hidden title="Replay intro">
+      <span class="ok pulse">●</span> <span id="ticker">online</span> · <u>replay</u>
     </button>
+
+    <!-- mini terminal (press / or click >_) -->
+    <div id="term" class="term" hidden role="dialog" aria-label="Terminal">
+      <div class="agent-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="agent-title">caedmon@portfolio: ~</span>
+        <button id="term-close" class="agent-btn" type="button" aria-label="Close terminal">✕</button>
+      </div>
+      <div id="term-out" class="log"></div>
+      <form id="term-form" class="term-in" autocomplete="off">
+        <span class="ps">$</span>
+        <input id="term-input" aria-label="Command" spellcheck="false" placeholder="type help" />
+      </form>
+    </div>
 
     <!-- ───────────── The portfolio itself ───────────── -->
     <div class="wrap">
@@ -54,6 +71,7 @@
           <a href="#skills">skills</a>
           <a href="#certificates">certs</a>
           <a href="#contact" class="nav-cta">contact</a>
+          <button id="term-open" class="term-btn" type="button" title="Open terminal (press /)">&gt;_</button>
         </nav>
       </header>
 
@@ -62,8 +80,9 @@
           <div class="hero-left">
             <p class="prompt"><span class="ps">caedmon@portfolio</span>:<span class="path">~</span>$ whoami</p>
             <h1>
-              Hello, I’m <span class="grad">Caedmon Julian</span><span class="caret"></span>
+              Hello, I’m <span class="grad">Caedmon Julian</span>
             </h1>
+            <p class="roles"><span class="muted">&gt;</span> <span id="role">building games</span><span class="caret sm"></span></p>
             <p class="lede">
               Driven by curiosity and a love for coding, I’m a student and
               developer constantly learning, building, and experimenting to
