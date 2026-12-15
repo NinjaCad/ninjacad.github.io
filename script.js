@@ -33,7 +33,7 @@
     ["think", "gathering the things they've made…"],
     ["tool", "Assemble", "worlds[3]"],
     ["build", "projects"],
-    ["add", "+ 3 open source"],
+    ["add", "+ 1 live site · 2 open source"],
     ["tool", "Trace", "path"],
     ["build", "about"],
     ["add", "+ CS × AI · 3 active roles"],
