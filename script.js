@@ -221,9 +221,10 @@
   const say = (html, cls = "out") => { const d = document.createElement("div"); d.className = "line " + cls; d.innerHTML = html; out.appendChild(d); out.scrollTop = out.scrollHeight; };
   const go = (id) => { closeTerm(); document.getElementById(id).scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); };
   const commands = {
-    help: () => say("commands: <b>whoami</b> · <b>ls</b> · <b>projects</b> · <b>about</b> · <b>skills</b> · <b>certs</b> · <b>contact</b> · <b>socials</b> · <b>replay</b> · <b>clear</b> · <b>exit</b>"),
+    help: () => say("commands: <b>whoami</b> · <b>ls</b> · <b>projects</b> · <b>about</b> · <b>skills</b> · <b>certs</b> · <b>contact</b> · <b>socials</b> · <b>resume</b> · <b>replay</b> · <b>clear</b> · <b>exit</b>"),
     whoami: () => say("Caedmon Julian — CS student (AI emphasis) at The Master's University, software developer, Los Angeles. Proficient with Claude."),
-    ls: () => say("projects/  README.md  skills.json  certs/  send_message.sh"),
+    ls: () => say("projects/  README.md  skills.json  certs/  send_message.sh  Caedmon-Julian-Resume.pdf"),
+    resume: () => say('<a href="Caedmon-Julian-Resume.pdf" download>Caedmon-Julian-Resume.pdf</a> (download)'),
     projects: () => go("projects"),
     about: () => go("about"),
     skills: () => go("skills"),
