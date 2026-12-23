@@ -43,9 +43,9 @@ portfolio/
 - **Flashcards** – Flashcard study site with folders, sets, study modes and course files
 - **Bible App** – KJV Bible study vault and website with original languages, study notes and church history
 - **J.A.R.V.I.S. Hub** – Personal galaxy-style dashboard for school, planning and markets
-- **Gertrude** – Terminal based blackjack team project
+- **Stock Bot** – Backtester for 38 published trading strategies, with a live dashboard
 - **Artificial Intelligence** – AI coursework, including a Gomoku AI using minimax with alpha-beta pruning
-- **Prediction Market Trading Bot** – Kalshi and Polymarket scanner, backtester and strategy log
+- **Dark Delvers** – 2D grappling platformer made in Unity, playable in the browser
 
 ## 📜 Certifications
 - Introduction to Front-End Development
